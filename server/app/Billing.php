@@ -41,6 +41,8 @@ function billingAccess(int $tenant): array {
     $paid=row("SELECT period_end FROM billing_payments WHERE tenant_id=? AND status='approved' AND period_start<=? AND period_end>? ORDER BY period_end DESC LIMIT 1",[$tenant,now(),now()]);
     if ($grant && (!$paid || $grant['ends_at']===null || $grant['ends_at']>=$paid['period_end'])) return ['active'=>true,'source'=>'token','until'=>$grant['ends_at'],'duration'=>$grant['duration'],'enforced'=>(bool)billingConfig()['enforce_access']];
     if ($paid) return ['active'=>true,'source'=>'payment','until'=>$paid['period_end'],'enforced'=>(bool)billingConfig()['enforce_access']];
+    require_once __DIR__.'/Entitlements.php'; $plan=planEntitlement($tenant,'therapy');
+    if ($plan && $plan['active']) return ['active'=>true,'source'=>'plan','until'=>$plan['until'],'enforced'=>(bool)billingConfig()['enforce_access']];
     return ['active'=>false,'source'=>'none','until'=>null,'enforced'=>(bool)billingConfig()['enforce_access']];
 }
 function billingGuard(): void {

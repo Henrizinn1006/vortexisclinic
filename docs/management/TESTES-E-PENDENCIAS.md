@@ -42,7 +42,7 @@ Ambiente: PHP 8 + MariaDB 10.11 local, bancos descartáveis `vortexis_v2_test_*`
 - **Não testado em navegador real de celular** (só emulação 390 px) nem com leitor de tela.
 - Sem integração com gateway real (contrato genérico) e sem provedor de mensagens.
 - Estorno parcial não existe (estorno é integral).
-- Adaptador Medical implementado em 03/12/2026 (teste `test_15b`); adaptador Vet pendente (produto ainda não existe).
+- Adaptadores Medical (`test_15b`) e Vet (`test_15c`) implementados em 03/12/2026: somente leitura e sem motivo clínico; no Vet o teste também confirma que o nome do animal não aparece. Suíte do Management: 21/21 OK.
 - Cron precisa ser configurado manualmente na Hostinger.
 - Integração lida por fixture SQL no teste (ambiente Speech criado direto no banco descartável); o vínculo em si usa a API real.
 

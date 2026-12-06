@@ -20,6 +20,8 @@ Copy-Item -LiteralPath (Join-Path $projectPath 'docs/speech') -Destination $stag
 Copy-Item -LiteralPath (Join-Path $projectPath 'docs/occupational') -Destination $stagePath -Recurse
 Copy-Item -LiteralPath (Join-Path $projectPath 'docs/management') -Destination $stagePath -Recurse
 Copy-Item -LiteralPath (Join-Path $projectPath 'docs/medical') -Destination $stagePath -Recurse
+Copy-Item -LiteralPath (Join-Path $projectPath 'docs/vet') -Destination $stagePath -Recurse
+Copy-Item -LiteralPath (Join-Path $projectPath 'docs/planos') -Destination $stagePath -Recurse
 Copy-Item -LiteralPath (Join-Path $projectPath 'docs/PRODUTOS.md') -Destination $stagePath
 $archivePath = $stagePath + '.zip'
 # ZipFile inclui .htaccess; não inclui configurações privadas, testes ou runtimes.

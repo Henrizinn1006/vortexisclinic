@@ -80,3 +80,17 @@ php /home/USUARIO/domains/SEU_DOMINIO/vortexisclinic2.0/scripts/management-cron.
 ```
 
 Gera lembretes, despesas recorrentes e reprocessa notificações com falha. É seguro rodar em paralelo. Sem ele o Management funciona; só essas rotinas automáticas ficam paradas. Detalhes em [management/README.md](management/README.md).
+
+## Cron do Vortexis Vet
+
+hPanel › Avançado › Cron Jobs, de hora em hora (ajuste o caminho):
+
+```
+php /home/USUARIO/domains/SEU_DOMINIO/vortexisclinic2.0/scripts/vet-cron.php
+```
+
+Mantém a fila de lembretes de vacinas/preventivos e horários (envio continua manual) e marca orçamentos vencidos. As mesmas rotinas rodam quando a equipe abre as telas; sem o cron o Vet funciona normalmente. Detalhes em [vet/README.md](vet/README.md).
+
+## Cron dos planos personalizados
+
+De hora em hora: `php /home/USUARIO/domains/SEU_DOMINIO/vortexisclinic2.0/scripts/plans-cron.php`. Expira orçamentos, gera faturas de renovação (sem cobrar), aplica mudanças de plano no próximo ciclo e marca inadimplência e expiração. Configuração do provedor em `config/billing.php` (`plans_provider`). Detalhes em [planos/README.md](planos/README.md).

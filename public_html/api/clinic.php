@@ -14,8 +14,8 @@ try {
     if ($method==='POST') VC\csrf();
     $module=explode('/',$route)[0];
     require_once dirname(__DIR__,2).'/server/app/Billing.php';
-    if (!in_array($module,['auth','billing','platform','admin'],true)) { VC\platformSystemGuard(); VC\billingGuard(); }
-    $routes=['auth'=>'Auth','admin'=>'Admin','billing'=>'Billing','patients'=>'Patients','search'=>'Patients','appointments'=>'Appointments','finance'=>'Finance','records'=>'Records','notes'=>'Notes','documents'=>'Documents','dashboard'=>'Reports','reports'=>'Reports','settings'=>'Settings','platform'=>'Settings'];
+    if (!in_array($module,['auth','billing','platform','admin','plans'],true)) { VC\platformSystemGuard(); VC\billingGuard(); }
+    $routes=['plans'=>'Plans','auth'=>'Auth','admin'=>'Admin','billing'=>'Billing','patients'=>'Patients','search'=>'Patients','appointments'=>'Appointments','finance'=>'Finance','records'=>'Records','notes'=>'Notes','documents'=>'Documents','dashboard'=>'Reports','reports'=>'Reports','settings'=>'Settings','platform'=>'Settings'];
     if (!isset($routes[$module])) VC\fail(404,'Operação não encontrada.','not_found');
     require_once dirname(__DIR__,2).'/server/app/'.$routes[$module].'.php';
     $handler='VC\\'.lcfirst($routes[$module]).'Route';

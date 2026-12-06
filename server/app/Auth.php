@@ -50,6 +50,8 @@ function authRoute(string $route,string $method): mixed {
         if ($member && $member['status']!=='active') $member=null;
         // Login central: contas somente de outros produtos (lista em Products.php) entram sem ambiente Therapy.
         $otherProduct=!$member && hasSuiteMembership((int)$user['id'],true);
+        // Titular de plano personalizado (ou conta criada em "Monte seu plano" ainda sem ambientes) entra só na área de planos.
+        if (!$member && !$otherProduct) { require_once __DIR__.'/Entitlements.php'; $otherProduct=planAccountAllowed((int)$user['id']); }
         if ($user['platform_role']!=='platform_admin' && !$member && !$otherProduct) fail(403,'O acesso a esta conta está desativado.');
         if (($d['area']??'')==='admin' && $user['platform_role']!=='platform_admin') fail(403,'Esta conta não possui acesso administrativo.','forbidden');
         // Administradores abrem a central por padrão, mesmo se criaram um consultório antes do convite.

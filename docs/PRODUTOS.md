@@ -13,6 +13,8 @@ Um projeto, um banco, um login. Cada produto tem PWA, API, backend, migration, t
 | 07 | Vortexis Occupational | `public_html/occupational/` | `vortexis-occupational/` | `api/occupational.php` | `server/occupational/` | `oc_` / `VO-` | 013 | [occupational/](occupational/README.md) |
 | 08 | Vortexis Management | `public_html/management/` | `vortexis-management/` | `api/management.php` (+ `api/management-webhook.php`) | `server/management/` | `mg_` / `VM-` | 014 | [management/](management/README.md) |
 | 09 | Vortexis Medical | `public_html/medical/` | `vortexis-medical/` | `api/medical.php` (+ `api/medical-webhook.php`) | `server/medical/` | `md_` / `VMD-` | 015 | [medical/](medical/README.md) |
+| — | Planos personalizados ("Monte seu plano") | `public_html/planos/` | — | `api/clinic.php?r=plans/...` (+ `api/plans-webhook.php`, cron `scripts/plans-cron.php`) | `server/app/Plans.php` | `plan_` | 017 | [planos/](planos/README.md) |
+| 10 | Vortexis Vet | `public_html/vet/` | `vortexis-vet/` | `api/vet.php` (+ `api/vet-webhook.php`, cron `scripts/vet-cron.php`) | `server/vet/` | `vt_` / `VVT-` | 016 | [vet/](vet/README.md) |
 
 ## Onde cada coisa fica
 

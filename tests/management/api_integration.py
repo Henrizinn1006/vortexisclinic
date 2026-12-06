@@ -445,6 +445,25 @@ class ManagementAPI(SuiteAPITest):
         self.assertEqual(self.appt(self.patient(), self.service(), self.local(61, 10), pro=uid)[1]['error']['code'], 'schedule_conflict')
         self.a.ok(f'integrations/{link}/revoke', {})
 
+    def test_15c_vet_adapter_read_only(self):
+        # Ambiente Vet fictício do mesmo usuário: atendimento aparece somente leitura, sem motivo nem notas e sem nome do animal.
+        uid = self.a_me['id']
+        self.sql(f"INSERT INTO tenants(name,owner_user_id,timezone,product) VALUES ('Vet A fictícia',{uid},'America/Sao_Paulo','vet')")
+        vt = self.sql("SELECT MAX(id) id FROM tenants WHERE product='vet'")[0]['id']
+        self.sql(f"INSERT INTO vt_memberships(tenant_id,user_id,role,is_professional,status) VALUES ({vt},{uid},'manager',1,'active')")
+        self.sql(f"INSERT INTO vt_species(tenant_id,name) VALUES ({vt},'Cão')")
+        sp = self.sql(f'SELECT MAX(id) id FROM vt_species WHERE tenant_id={vt}')[0]['id']
+        self.sql(f"INSERT INTO vt_animals(tenant_id,name,species_id,notes,created_by) VALUES ({vt},'Animal fictício',{sp},'',{uid})")
+        an = self.sql(f'SELECT MAX(id) id FROM vt_animals WHERE tenant_id={vt}')[0]['id']
+        start = self.day(62) + ' 13:00:00'; end = self.day(62) + ' 13:30:00'
+        self.sql(f"INSERT INTO vt_appointments(tenant_id,kind,animal_id,professional_id,start_at,end_at,status,created_by,notes) VALUES ({vt},'appointment',{an},{uid},'{start}','{end}','confirmed',{uid},'MOTIVO CLINICO SIGILOSO')")
+        link = self.a.ok('integrations', {'product': 'vet', 'product_tenant_id': vt, 'unit_id': self.unit1})['id']
+        ag = self.a.ok('appointments', query={'from': self.day(62), 'to': self.day(62)})
+        ext = [e for e in ag['external'] if e['origin'] == 'vet']; self.assertEqual(len(ext), 1)
+        self.assertTrue(ext[0]['read_only']); self.assertNotIn('SIGILOSO', json.dumps(ag)); self.assertNotIn('Animal fictício', json.dumps(ag))
+        self.assertEqual(self.appt(self.patient(), self.service(), self.local(62, 10), pro=uid)[1]['error']['code'], 'schedule_conflict')
+        self.a.ok(f'integrations/{link}/revoke', {})
+
     def test_16_isolation_injection_xss_audit(self):
         pid = self.patient(name='<img src=x onerror=alert(1)> Fictício')
         d = self.a.ok(f'patients/{pid}'); self.assertIn('<img', (d.get('patient') or d)['name'])

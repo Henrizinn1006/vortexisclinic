@@ -1,0 +1,309 @@
+.sales-page .header {
+  background: #102729;
+  border-bottom: 1px solid rgb(174 224 211 / 18%);
+  backdrop-filter: none;
+}
+
+.sales-page .header__inner,
+.sales-page .screenshot-hero__inner {
+  width: min(1424px, calc(100% - clamp(3rem, 18.6vw, 20rem)));
+  max-width: 1424px;
+}
+
+.sales-page .header__inner {
+  height: 84px;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.sales-page .brand {
+  gap: 11px;
+}
+
+.sales-page .brand__symbol {
+  width: 39px;
+}
+
+.sales-page .brand__wordmark {
+  width: 186px;
+  max-width: none;
+}
+
+.sales-page .nav {
+  gap: clamp(22px, 2.4vw, 42px);
+  flex-shrink: 0;
+}
+
+.sales-page .nav__link {
+  color: #f3f8f6;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.sales-page .nav__link::after {
+  background: #a4ead6;
+}
+
+.sales-page .header-cta {
+  min-height: 50px;
+  margin-left: clamp(16px, 4vw, 68px);
+  padding: 10px 22px;
+  gap: 10px;
+  border: 1px solid rgb(190 223 218 / 48%);
+  border-radius: 999px;
+  background: transparent;
+  color: #f3f8f6;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.sales-page .header-cta svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sales-page .header-cta:hover {
+  border-color: #a4ead6;
+  background: rgb(164 234 214 / 10%);
+  box-shadow: none;
+  transform: none;
+}
+
+.sales-page .screenshot-hero {
+  display: flex;
+  min-height: clamp(38rem, calc(100svh - 84px), 56rem);
+  align-items: flex-start;
+  overflow: hidden;
+  background-color: #071d21;
+  background-image:
+    linear-gradient(90deg, rgb(5 26 30 / 96%) 0%, rgb(5 26 30 / 88%) 34%, rgb(5 26 30 / 48%) 54%, rgb(5 26 30 / 7%) 78%),
+    url("../images/clinica-panorama.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+.sales-page .screenshot-hero__inner {
+  display: flex;
+  min-height: inherit;
+  align-items: flex-start;
+  padding-block: clamp(6rem, 20vh, 9rem) 2rem;
+}
+
+.screenshot-hero__copy {
+  width: min(700px, 60%);
+}
+
+.sales-page .screenshot-hero__eyebrow {
+  margin-bottom: 24px;
+  color: #a4ead6;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+}
+
+.screenshot-hero__eyebrow::before {
+  width: 38px;
+  height: 1px;
+  background: #a4ead6;
+  content: "";
+}
+
+.sales-page .screenshot-hero h1 {
+  max-width: 720px;
+  color: #fff;
+  font-size: clamp(4.5rem, 7.3vw, 7.5rem);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+  line-height: 0.99;
+}
+
+.sales-page .screenshot-hero h1 span {
+  display: block;
+  color: #a4ead6;
+}
+
+.sales-page .screenshot-hero .hero__description {
+  max-width: 570px;
+  margin-top: 28px;
+  color: rgb(245 250 248 / 92%);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.sales-page .screenshot-hero__actions {
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.sales-page .screenshot-hero__actions .button {
+  min-height: 58px;
+  padding: 14px 24px;
+  gap: 12px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.screenshot-hero__actions svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.sales-page .screenshot-hero__primary {
+  border-color: #a4ead6;
+  background: #a4ead6;
+  color: #102729;
+}
+
+.sales-page .screenshot-hero__primary:hover {
+  border-color: #c4f4e7;
+  background: #c4f4e7;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
+}
+
+.sales-page .screenshot-hero__secondary {
+  border-color: rgb(218 237 232 / 55%);
+  background: rgb(7 29 33 / 28%);
+  color: #fff;
+}
+
+.sales-page .screenshot-hero__secondary:hover {
+  border-color: #a4ead6;
+  background: rgb(7 29 33 / 72%);
+  box-shadow: none;
+}
+
+.sales-page .header :focus-visible,
+.sales-page .screenshot-hero :focus-visible {
+  outline-color: #a4ead6;
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .sales-page .header__inner {
+    height: 80px;
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding-block: 0;
+  }
+
+  .sales-page .brand__wordmark {
+    width: 150px;
+  }
+
+  .sales-page .nav {
+    order: initial;
+    flex-basis: auto;
+    gap: 16px;
+  }
+
+  .sales-page .nav__link {
+    font-size: 0.86rem;
+  }
+
+  .sales-page .header-cta {
+    margin-left: 10px;
+    padding-inline: 13px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .sales-page .header__inner {
+    position: relative;
+    display: grid;
+    height: 76px;
+    grid-template-columns: 1fr 44px;
+    gap: 0 12px;
+    padding-block: 0;
+  }
+
+  .sales-page .brand__symbol {
+    width: 34px;
+  }
+
+  .sales-page .brand__wordmark {
+    width: 151px;
+  }
+
+  .sales-page .menu-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    border-color: rgb(190 223 218 / 48%);
+  }
+
+  .sales-page .menu-toggle span {
+    background: #f3f8f6;
+  }
+
+  .sales-page .nav[data-enhanced] {
+    top: 76px;
+    max-height: calc(100dvh - 76px);
+    padding: 18px 24px 24px;
+    overflow-y: auto;
+    background: #102729;
+    border-bottom: 1px solid rgb(174 224 211 / 18%);
+  }
+
+  .sales-page .nav[data-enhanced] .nav__link {
+    color: #f3f8f6;
+    font-size: 1rem;
+    padding-block: 12px;
+  }
+
+  .sales-page .nav[data-enhanced] .header-cta {
+    width: 100%;
+    justify-content: center;
+    margin: 12px 0 0;
+  }
+
+  .sales-page .screenshot-hero {
+    min-height: max(42rem, calc(100svh - 76px));
+    background-image:
+      linear-gradient(180deg, rgb(5 26 30 / 94%) 0%, rgb(5 26 30 / 86%) 55%, rgb(5 26 30 / 52%) 100%),
+      url("../images/clinica-retrato.jpg");
+    background-position: center;
+  }
+
+  .sales-page .screenshot-hero__inner {
+    min-height: inherit;
+    padding-block: 52px 44px;
+  }
+
+  .screenshot-hero__copy {
+    width: 100%;
+  }
+
+  .sales-page .screenshot-hero__eyebrow {
+    margin-bottom: 22px;
+    font-size: 0.8rem;
+  }
+
+  .sales-page .screenshot-hero h1 {
+    font-size: clamp(3.25rem, 13vw, 4.5rem);
+  }
+
+  .sales-page .screenshot-hero .hero__description {
+    max-width: 30rem;
+    margin-top: 22px;
+    font-size: 1.05rem;
+  }
+
+  .sales-page .screenshot-hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .sales-page .screenshot-hero__actions .button {
+    width: 100%;
+    max-width: 340px;
+  }
+}

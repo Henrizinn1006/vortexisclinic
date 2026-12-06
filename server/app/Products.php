@@ -18,6 +18,7 @@ const SUITE_PRODUCTS=[
     'dental'=>['name'=>'Vortexis Dental','short'=>'Dental','prefix'=>'dt','ns'=>'DT','dir'=>'dental','token'=>'VD-','launch'=>'dental/','landing'=>'vortexis-dental/','files'=>'dt-files','files_table'=>'dt_attachments'],
     'speech'=>['name'=>'Vortexis Speech','short'=>'Speech','prefix'=>'sp','ns'=>'SP','dir'=>'speech','token'=>'VS-','launch'=>'speech/','landing'=>'vortexis-speech/','files'=>'sp-files','files_table'=>'sp_attachments'],
     'occupational'=>['name'=>'Vortexis Occupational','short'=>'Occupational','prefix'=>'oc','ns'=>'OC','dir'=>'occupational','token'=>'VO-','launch'=>'occupational/','landing'=>'vortexis-occupational/','files'=>'oc-files','files_table'=>'oc_attachments'],
+    'vet'=>['name'=>'Vortexis Vet','short'=>'Vet','prefix'=>'vt','ns'=>'VT','dir'=>'vet','token'=>'VVT-','launch'=>'vet/','landing'=>'vortexis-vet/','files'=>'vt-files','files_table'=>'vt_attachments'],
     'medical'=>['name'=>'Vortexis Medical','short'=>'Medical','prefix'=>'md','ns'=>'MD','dir'=>'medical','token'=>'VMD-','launch'=>'medical/','landing'=>'vortexis-medical/','files'=>'md-files','files_table'=>'md_attachments'],
     'management'=>['name'=>'Vortexis Management','short'=>'Management','prefix'=>'mg','ns'=>'MG','dir'=>'management','token'=>'VM-','launch'=>'management/','landing'=>'vortexis-management/','files'=>'mg-files','files_table'=>''],
 ];

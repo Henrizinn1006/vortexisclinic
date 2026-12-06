@@ -24,6 +24,8 @@ function adapters(): array {
         'nutrition'=>$std('nu','nu_services'), 'dental'=>$std('dt','dt_services'), 'speech'=>$std('sp','sp_services'), 'occupational'=>$std('oc','oc_services'),
         // Medical: chegada na recepção vira "aguardando"; motivo da consulta e prontuário nunca são lidos.
         'medical'=>array_replace_recursive($std('md','md_services'),['statuses'=>['waiting'=>'waiting']]),
+        // Vet: só agenda administrativa (horário, veterinário, sala, serviço, nome do animal e estado). Prontuário, internação e tutores nunca são lidos.
+        'vet'=>array_replace_recursive($std('vt','vt_services'),['patients'=>'vt_animals','patient_col'=>'animal_id','statuses'=>['waiting'=>'waiting']]),
     ];
 }
 /** Gestor/titular do ambiente do produto? (Therapy: titular da conta.) */

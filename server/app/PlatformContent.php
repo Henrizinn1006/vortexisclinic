@@ -17,10 +17,10 @@ function platformSystemGuard(bool $anonymous=false): void {
 }
 function siteDefaults(string $page): array {
     if ($page==='home') return [
-        'page_title'=>'Vortexis Clinic | Saúde, tecnologia e pessoas',
-        'meta_description'=>'Conheça a Vortexis Clinic, a frente de saúde da VORTEXIS. Tecnologia, profissionais e clínicas conectados por um propósito: quem cuida de pessoas.',
-        'hero_title'=>"Tecnologia\na favor de",'hero_accent'=>'quem cuida.',
-        'hero_description'=>'A Vortexis Clinic é a frente de saúde da VORTEXIS. Uma marca que aproxima tecnologia, profissionais e clínicas.',
+        'page_title'=>'Vortexis Clinic | Sua clínica em sintonia',
+        'meta_description'=>'Da agenda ao financeiro, reúna a rotina da sua clínica em um sistema feito para a sua especialidade.',
+        'hero_title'=>'Sua clínica','hero_accent'=>'em sintonia.',
+        'hero_description'=>'Da agenda ao financeiro, reúna sua rotina em um sistema feito para a sua especialidade.',
         'about_title'=>"Nossa origem é a tecnologia.\nNosso olhar está nas pessoas.",
         'about_description'=>'A Vortexis Clinic nasce da VORTEXIS, empresa de desenvolvimento de software e soluções digitais, com um olhar voltado aos profissionais e às clínicas da área da saúde.',
         'contact_title'=>"Toda conexão\ncomeça com um olá.",'contact_description'=>'Quer saber mais sobre a Vortexis Clinic? Este é o espaço para conversar com a gente.',

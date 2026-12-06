@@ -12,4 +12,9 @@ return [
     'collector_id' => '', // ID da conta vendedora Mercado Pago.
     'live_mode' => false, // true somente com credenciais de produção e homologação concluída.
     'public_url' => '', // Ex.: https://clinic.exemplo.com (inclua subpasta, sem barra final).
+    // Planos personalizados ("Monte seu plano"): provedor de pagamento das assinaturas combinadas.
+    // 'mercadopago' usa as credenciais acima (Checkout Pro) e o webhook /api/plans-webhook.php?provider=mercadopago.
+    // 'sandbox' é o provedor de TESTES e só funciona com environment=development. 'none' desliga o checkout.
+    'plans_provider' => 'none',
+    'plans_sandbox_secret' => '', // Somente desenvolvimento: 32+ caracteres aleatórios.
 ];

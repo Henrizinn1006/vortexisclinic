@@ -8,12 +8,24 @@ const table = (headers, rows) => `<div class="table-wrap"><table><thead><tr>${he
 const patientLink = (id, name) => `<a class="table-link" href="#paciente/${Number(id)}/dados">${h(name)}</a>`;
 const professionalOptions = () => state.user.professionals.map(p => [p.id, p.name]);
 const periodFilters = (id, from, to) => `<form class="filters" id="${id}">${field('De', 'from', from, 'date', '', true)}${field('Até', 'to', to, 'date', '', true)}<button class="btn" type="submit">Aplicar período</button></form>`;
+const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+let chartSeq = 0;
+const shortValue = (v, currency) => currency ? (v >= 100000 ? `R$ ${Math.round(v / 100000)}k` : `R$ ${Math.round(v / 100)}`) : String(Math.round(v));
 export function chart(series, key, title, currency = false) {
-  const max = Math.max(1, ...series.map(s => Number(s[key]))); const width = 520; const height = 145; const unit = width / Math.max(1, series.length);
-  let shapes = '<path d="M0 145H520M0 75H520M0 5H520" stroke="#DFEAE7" stroke-dasharray="3 4" fill="none"/>';
-  if (currency) shapes += series.map((s, i) => { const v = Number(s[key]); const bar = v / max * 125; return `<rect x="${i * unit + unit * .26}" y="${145 - bar}" width="${unit * .48}" height="${Math.max(bar, v ? 2 : 0)}" rx="4" fill="#28A67A"><title>${h(s.month)}: ${h(money(v))}</title></rect>`; }).join('');
-  else { const points = series.map((s, i) => `${i * unit + unit / 2},${145 - Number(s[key]) / max * 125}`).join(' '); shapes += `<polyline points="${points}" fill="none" stroke="#2463A8" stroke-width="2.5"/>`; shapes += series.map((s, i) => `<circle cx="${i * unit + unit / 2}" cy="${145 - Number(s[key]) / max * 125}" r="4" fill="#2463A8"><title>${h(s.month)}: ${Number(s[key])}</title></circle>`).join(''); }
-  return panel(title, `<div class="chart"><svg viewBox="0 0 ${width} ${height + 8}" role="img" aria-label="${h(title)}. Dados disponíveis na tabela abaixo.">${shapes}</svg><div class="chart-labels">${series.map(s => `<span>${h(s.month.slice(5))}/${h(s.month.slice(2, 4))}</span>`).join('')}</div><details><summary>Ver dados do gráfico</summary>${table(['Mês', title], series.map(s => `<tr><td>${h(s.month)}</td><td>${h(currency ? money(s[key]) : s[key])}</td></tr>`))}</details></div>`);
+  const id = 'cg' + (++chartSeq); const values = series.map(s => Number(s[key])); const max = Math.max(currency ? 100 : 1, ...values);
+  const left = 44, width = 520, top = 8, base = 150, plot = base - top - 6; const unit = (width - left) / Math.max(1, series.length);
+  const y = v => base - v / max * plot; const x = i => left + i * unit + unit / 2;
+  let shapes = `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="chart-stop-b"/><stop offset="1" class="chart-stop-a"/></linearGradient><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="chart-area-a"/><stop offset="1" class="chart-area-b"/></linearGradient></defs>`;
+  shapes += [0, .5, 1].map(f => `<line class="chart-grid" x1="${left}" x2="${width}" y1="${y(max * f)}" y2="${y(max * f)}" stroke-dasharray="3 5"/><text class="chart-axis" x="${left - 8}" y="${y(max * f) + 3}" text-anchor="end">${h(shortValue(max * f, currency))}</text>`).join('');
+  if (currency) shapes += series.map((s, i) => { const v = values[i]; const bar = v / max * plot; return `<rect x="${x(i) - unit * .24}" y="${base - bar}" width="${unit * .48}" height="${Math.max(bar, v ? 2 : 0)}" rx="6" fill="url(#${id}b)"><title>${h(s.month)}: ${h(money(v))}</title></rect>`; }).join('');
+  else {
+    const pts = series.map((s, i) => [x(i), y(values[i])]);
+    const d = pts.map((p, i) => { if (!i) return `M${p[0]} ${p[1]}`; const q = pts[i - 1]; const cx = (q[0] + p[0]) / 2; return `C${cx} ${q[1]} ${cx} ${p[1]} ${p[0]} ${p[1]}`; }).join(' ');
+    if (pts.length) shapes += `<path d="${d} L${pts[pts.length - 1][0]} ${base} L${pts[0][0]} ${base} Z" fill="url(#${id}a)"/><path class="chart-line" d="${d}" fill="none" stroke-width="2.5" stroke-linecap="round"/>`;
+    shapes += series.map((s, i) => `<circle class="chart-dot" cx="${x(i)}" cy="${y(values[i])}" r="4" stroke-width="2.5"><title>${h(s.month)}: ${values[i]}</title></circle>`).join('');
+  }
+  shapes += series.map((s, i) => `<text class="chart-axis chart-month" x="${x(i)}" y="${base + 20}" text-anchor="middle">${h(MONTHS[Number(s.month.slice(5)) - 1] || s.month)}</text>`).join('');
+  return panel(title, `<div class="chart"><svg viewBox="0 0 ${width} ${base + 28}" role="img" aria-label="${h(title)}. Dados disponíveis na tabela abaixo.">${shapes}</svg><details><summary>Ver dados do gráfico</summary>${table(['Mês', title], series.map(s => `<tr><td>${h(s.month)}</td><td>${h(currency ? money(s[key]) : s[key])}</td></tr>`))}</details></div>`);
 }
 function appointmentRows(items, showRecord = false) { return items.map(a => `<tr><td>${a.patient_id ? patientLink(a.patient_id, a.patient_name || 'Paciente') : '<strong>Horário bloqueado</strong>'}<small>${h(a.professional_name || '')}</small></td><td>${h(datetime(a.start_at))}<small>${h(labels[a.modality])}</small></td><td>${badge(a.status)}</td><td><div class="actions">${button('Detalhes', 'appointment-open', a.id, 'btn btn--small')}${showRecord && can('clinical') && a.kind === 'session' && !['canceled', 'rescheduled'].includes(a.status) ? button('Registrar', 'record-new', a.id, 'btn btn--small') : ''}</div></td></tr>`); }
 
