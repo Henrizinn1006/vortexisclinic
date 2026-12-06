@@ -1,0 +1,2 @@
+ALTER TABLE audit_logs MODIFY details LONGTEXT NOT NULL;
+ALTER TABLE payments ADD request_hash CHAR(64) NOT NULL DEFAULT '';

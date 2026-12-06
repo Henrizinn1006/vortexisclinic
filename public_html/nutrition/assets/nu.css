@@ -1,0 +1,126 @@
+/* Vortexis Nutrition: complementos sobre o estilo compartilhado do Therapy (mesma paleta, tipografia e componentes). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.nu-workspaces{max-width:640px;margin:0 auto;gap:18px;text-align:left}
+.nu-workspaces h1{margin:8px 0 0}
+.nu-workspace-list{display:grid;gap:12px;width:100%}
+.nu-workspace{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:18px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+button.nu-workspace:hover,button.nu-workspace:focus-visible{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.nu-workspace small{color:var(--muted)}
+.nu-workspace .actions{margin-top:8px}
+.nu-alerts{list-style:none;margin:0;padding:0 20px 20px;display:grid;gap:10px}
+.nu-alert{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:10px;border:1px solid var(--border);border-left:4px solid var(--blue);background:var(--white)}
+.nu-alert p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.nu-alert--high{border-left-color:#C0392B}
+.nu-alert--medium{border-left-color:#D69E2E}
+.nu-alert--low{border-left-color:var(--green)}
+.nu-list{list-style:none;margin:0;padding:0 12px 12px}
+.nu-list__item{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:12px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.nu-list__item small,.nu-list__item span{color:var(--muted);font-size:14px}
+.nu-list__item:hover,.nu-list__item:focus-visible{background:var(--green-soft)}
+.nu-cal-title{margin-left:8px}
+.calendar-event--in_progress{border-left-color:var(--blue)}
+.calendar-event--no_show{opacity:.7}
+.nu-client-alerts ul{margin:8px 0 0;padding-left:20px}
+.nu-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;padding:20px}
+.nu-photo{margin:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--white)}
+.nu-photo button{display:block;width:100%;padding:0;border:0;background:var(--background);cursor:zoom-in}
+.nu-photo img{display:block;width:100%;height:180px;object-fit:cover}
+.nu-photo figcaption{display:grid;gap:4px;padding:10px 12px;font-size:14px}
+.nu-photo figcaption small{color:var(--muted)}
+.nu-photo-full{display:block;max-width:100%;max-height:75vh;margin:0 auto;border-radius:8px}
+.nu-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nu-compare figure{margin:0}
+.nu-compare img{width:100%;max-height:70vh;object-fit:contain;background:var(--background);border-radius:8px}
+.nu-compare figcaption{text-align:center;margin-top:6px;color:var(--muted)}
+.nu-product-row,.nu-field-row{display:grid;grid-template-columns:2fr 2fr 1fr;gap:12px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--border)}
+.nu-field-row{grid-template-columns:1fr 2fr 1fr 2fr auto}
+fieldset{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:12px 0}
+fieldset legend{padding:0 6px;font-weight:600;color:var(--blue-dark)}
+.nu-perms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;margin-top:8px}
+.nu-picker{display:grid;gap:8px}
+.nu-picker [hidden]{display:none}
+.nu-message,.nu-document{padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--background);white-space:pre-wrap}
+.nu-document{max-height:50vh;overflow:auto}
+.nu-flagged{background:#FDF2E9;border-radius:8px;padding:4px 8px}
+.nu-anamnesis-field{padding:6px 0;border-bottom:1px dashed var(--border)}
+.nu-modal-actions{margin:16px 0;flex-wrap:wrap}
+.badge--in_progress{background:var(--blue-soft);color:var(--blue-dark)}
+@media(max-width:760px){
+  .nu-product-row,.nu-field-row,.nu-compare{grid-template-columns:1fr}
+  .nu-alert{flex-direction:column;align-items:flex-start}
+  .nu-photos{grid-template-columns:repeat(2,1fr);padding:12px}
+}
+/* Prontuário, medidas e formulários clínicos */
+.nu-timeline{list-style:none;margin:0;padding:8px 20px 20px;display:grid;gap:0}
+.nu-timeline__item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0 12px 14px;border-left:3px solid var(--border);position:relative}
+.nu-timeline__item::before{content:"";position:absolute;left:-7px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--white);border:2px solid var(--blue)}
+.nu-timeline__item--assessment::before{border-color:var(--green)}
+.nu-timeline__item--session::before{border-color:var(--blue)}
+.nu-timeline__item--plan::before{border-color:#D69E2E}
+.nu-timeline__item time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.nu-timeline__item div{display:grid;gap:2px}
+.nu-timeline__item span,.nu-timeline__item small{color:var(--muted);font-size:14px}
+.nu-measures{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.nu-chart{width:100%;height:auto;max-height:200px;margin:8px 0 12px;background:var(--background);border-radius:10px}
+.nu-chart__axis{stroke:var(--border);stroke-width:1}
+.nu-chart__line{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.nu-chart__dot{fill:var(--white);stroke:var(--blue);stroke-width:2.5}
+.nu-chart__value{font-size:12px;font-weight:600;fill:var(--ink)}
+.nu-chart__date{font-size:11px;fill:var(--muted)}
+.nu-measure-row{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:12px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--border)}
+.nu-measure-row small{display:block;color:var(--muted);font-size:13px}
+.nu-goal{padding:8px 0;border-bottom:1px dashed var(--border)}
+.nu-goal small{display:block;color:var(--muted)}
+.nu-weekdays{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.nu-field-row.nu-goal-row{grid-template-columns:3fr 2fr 1fr 1fr auto}
+.nu-field-row.nu-ex-row{grid-template-columns:2fr 2fr 1fr 1fr 1fr}
+.nu-field-row.nu-prog-row{grid-template-columns:2fr 1fr 1fr 1fr 1fr 2fr}
+@media(max-width:760px){
+  .nu-measure-row,.nu-field-row.nu-goal-row,.nu-field-row.nu-ex-row,.nu-field-row.nu-prog-row{grid-template-columns:1fr}
+  .nu-timeline__item{grid-template-columns:1fr;gap:4px}
+  .nu-measures{grid-template-columns:1fr}
+}
+@media print{.sidebar,.topbar,.actions,.tabs,.filters{display:none!important}.shell{margin:0}}
+/* Vortexis Nutrition: prontuário, avaliações, alimentos e editor de plano */
+.nu-alerts-box small{display:block;margin-top:4px}
+.nu-team{list-style:none;margin:0;padding:12px 18px;display:grid;gap:8px}
+.nu-team li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--border);padding-bottom:6px}
+.nu-section{font-size:18px;margin:24px 0 8px;color:var(--blue-dark)}
+.nu-measures{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.nu-measures--estimate .panel{border-style:dashed}
+.nu-measures--estimate .panel__head h2::after{content:" · estimativa";font-weight:400;color:var(--muted);font-size:14px}
+.nu-timeline{list-style:none;margin:0;padding:12px 18px}
+.nu-timeline__item{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);border-left:3px solid var(--border);padding-left:12px}
+.nu-timeline__item div{display:grid;gap:2px}.nu-timeline__item small,.nu-timeline__item time{color:var(--muted);font-size:13px}
+.nu-timeline__item--record{border-left-color:var(--blue)}.nu-timeline__item--assessment{border-left-color:var(--green)}.nu-timeline__item--meal_plan{border-left-color:var(--green-dark)}.nu-timeline__item--food_record{border-left-color:var(--mint)}
+.nu-record{border-bottom:1px solid var(--border);padding:10px 18px}.nu-record summary{cursor:pointer;padding:4px 0}
+.nu-record-body dd{white-space:pre-wrap}
+.nu-voided td{text-decoration:line-through;color:var(--muted)}
+.nu-missing{color:var(--muted);font-style:italic}
+.nu-tags{display:flex;flex-wrap:wrap;gap:6px 16px}
+.nu-nutrients{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.nu-entry-row{display:grid;grid-template-columns:90px 1.2fr 2fr 1.2fr 1.4fr;gap:10px;align-items:end;padding:6px 0;border-bottom:1px dashed var(--border)}
+.nu-entry-row--freq{grid-template-columns:2fr 1.5fr 2fr}.nu-entry-row--portion{grid-template-columns:2fr 1fr}
+.nu-entry-row--recipe{grid-template-columns:3fr 1fr 1.5fr}.nu-entry-row--field{grid-template-columns:1.2fr 2fr 1fr 2fr auto}
+.nu-calc{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--white)}
+.nu-calc--estimate{border-style:dashed;background:var(--background)}.nu-calc small{color:var(--muted)}
+.nu-pick{display:grid;grid-template-columns:140px 1fr 2fr;gap:8px;align-items:end}
+.nu-pick:not(:has(select[name$=_type])){grid-template-columns:1fr 1.4fr}
+.nu-planner{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch}
+.nu-planner__sticky{position:sticky;top:16px;display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white)}
+.nu-planner__sticky h2{margin:0;font-size:18px}
+.nu-meal{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:14px 0;background:var(--white)}
+.nu-meal__head{display:grid;grid-template-columns:2fr 140px auto;gap:12px;align-items:end;margin-bottom:8px}
+.nu-meal__totals{margin:8px 0 0;color:var(--muted)}
+.nu-item-group{border-top:1px dashed var(--border);padding:8px 0}
+.nu-item{display:grid;grid-template-columns:80px 140px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end}
+.nu-item .nu-pick{grid-column:1/-1}
+.nu-item__actions{display:flex;gap:6px;align-items:center}
+.nu-subs{margin:6px 0 0 24px;padding-left:12px;border-left:3px solid var(--green-soft)}
+.nu-item--sub{opacity:.95}
+.nu-totals input{width:62px;padding:4px 6px;min-height:0}
+.nu-totals th,.nu-totals td{padding:8px 5px}
+.nu-totals th,.nu-totals td{font-size:13px;text-transform:none;letter-spacing:0}
+.nu-planner>*,.nu-planner__sticky>*{min-width:0}
+@media (max-width:1100px){.nu-planner{grid-template-columns:minmax(0,1fr)}.nu-planner__sticky{position:static}}
+@media (max-width:760px){.nu-entry-row,.nu-entry-row--freq,.nu-entry-row--recipe,.nu-entry-row--field,.nu-item,.nu-pick,.nu-meal__head{grid-template-columns:1fr}.nu-timeline__item{grid-template-columns:1fr}.nu-subs{margin-left:8px}}

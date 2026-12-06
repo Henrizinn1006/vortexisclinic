@@ -3,26 +3,55 @@
 .env.*
 !.env.example
 !.env.test.example
+config/*.php
+!config/*.example.php
+config/backup-key.txt
+config/hostinger-install.json
 **/secrets/
 **/credenciais*
+
+# Local runtimes, databases, and patient data
+.tools/
+var/
+**/uploads/
+**/arquivos/
+**/arquivos-teste/
+**/documents/
+**/backups/
+**/dumps/
+*.vault
+*.sqlite
+*.sqlite3
+*.db
+*.ibd
 *.pem
 *.key
 *.p12
 *.pfx
-
-# Clinical and local data
-**/arquivos/
-**/arquivos-teste/
-**/uploads/
-**/backups/
-**/dumps/
+*.crt
+*.cert
 *.sql
-*.db
-*.sqlite
-*.sqlite3
-*.log
+!migrations/**/*.sql
+!docs/**/ROLLBACK.sql
 
-# Python
+# Local QA output
+qa/Inter-variable.ttf
+qa/manual-marca.png
+qa/test-runtime/
+qa/*.pdf
+qa/*.csv
+qa/*.log
+qa/*test-result.json
+qa/*published*.jpg
+qa/*preview*.jpg
+qa/landing-desktop-*.jpg
+
+# Local packages and logs
+release/
+*.log
+*.pid
+
+# Python environments and generated files
 **/.venv/
 **/venv/
 **/__pycache__/

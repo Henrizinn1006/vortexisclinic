@@ -1,0 +1,110 @@
+/* Vortexis Dental: complementos sobre o estilo compartilhado do Therapy (mesma paleta, tipografia e componentes). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.dt-workspaces{max-width:640px;margin:0 auto;gap:18px;text-align:left}
+.dt-workspaces h1{margin:8px 0 0}
+.dt-workspace-list{display:grid;gap:12px;width:100%}
+.dt-workspace{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:18px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+button.dt-workspace:hover,button.dt-workspace:focus-visible{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.dt-workspace small{color:var(--muted)}
+.dt-workspace .actions{margin-top:8px}
+.dt-alerts{list-style:none;margin:0;padding:0 20px 20px;display:grid;gap:10px}
+.dt-alert{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:10px;border:1px solid var(--border);border-left:4px solid var(--blue);background:var(--white)}
+.dt-alert p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.dt-alert--high{border-left-color:#C0392B}
+.dt-alert--medium{border-left-color:#D69E2E}
+.dt-alert--low{border-left-color:var(--green)}
+.dt-list{list-style:none;margin:0;padding:0 12px 12px}
+.dt-list__item{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:12px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.dt-list__item small,.dt-list__item span{color:var(--muted);font-size:14px}
+.dt-list__item:hover,.dt-list__item:focus-visible{background:var(--green-soft)}
+.dt-cal-title{margin-left:8px}
+.calendar-event--in_progress{border-left-color:var(--blue)}
+.calendar-event--no_show{opacity:.7}
+.dt-client-alerts ul{margin:8px 0 0;padding-left:20px}
+.dt-field-row{grid-template-columns:1fr 2fr 1fr 2fr auto}
+fieldset{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:12px 0}
+fieldset legend{padding:0 6px;font-weight:600;color:var(--blue-dark)}
+.dt-perms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;margin-top:8px}
+.dt-picker{display:grid;gap:8px}
+.dt-picker [hidden]{display:none}
+.dt-message,.dt-document{padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--background);white-space:pre-wrap}
+.dt-document{max-height:50vh;overflow:auto}
+.dt-anamnesis-field{padding:6px 0;border-bottom:1px dashed var(--border)}
+.dt-modal-actions{margin:16px 0;flex-wrap:wrap}
+.badge--in_progress{background:var(--blue-soft);color:var(--blue-dark)}
+@media(max-width:760px){
+  .dt-product-row,.dt-field-row,.dt-compare{grid-template-columns:1fr}
+  .dt-alert{flex-direction:column;align-items:flex-start}
+  .dt-photos{grid-template-columns:repeat(2,1fr);padding:12px}
+}
+/* Prontuário, medidas e formulários clínicos */
+.dt-timeline{list-style:none;margin:0;padding:8px 20px 20px;display:grid;gap:0}
+.dt-timeline__item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0 12px 14px;border-left:3px solid var(--border);position:relative}
+.dt-timeline__item::before{content:"";position:absolute;left:-7px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--white);border:2px solid var(--blue)}
+.dt-timeline__item--plan::before{border-color:#D69E2E}
+.dt-timeline__item time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.dt-timeline__item div{display:grid;gap:2px}
+.dt-timeline__item span,.dt-timeline__item small{color:var(--muted);font-size:14px}
+.dt-chart__axis{stroke:var(--border);stroke-width:1}
+.dt-chart__line{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.dt-chart__dot{fill:var(--white);stroke:var(--blue);stroke-width:2.5}
+.dt-chart__value{font-size:12px;font-weight:600;fill:var(--ink)}
+.dt-chart__date{font-size:11px;fill:var(--muted)}
+.dt-weekdays{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.dt-field-row.dt-goal-row{grid-template-columns:3fr 2fr 1fr 1fr auto}
+.dt-field-row.dt-ex-row{grid-template-columns:2fr 2fr 1fr 1fr 1fr}
+.dt-field-row.dt-prog-row{grid-template-columns:2fr 1fr 1fr 1fr 1fr 2fr}
+@media(max-width:760px){
+  .dt-measure-row,.dt-field-row.dt-goal-row,.dt-field-row.dt-ex-row,.dt-field-row.dt-prog-row{grid-template-columns:1fr}
+  .dt-timeline__item{grid-template-columns:1fr;gap:4px}
+  .dt-measures{grid-template-columns:1fr}
+}
+@media print{.sidebar,.topbar,.actions,.tabs,.filters{display:none!important}.shell{margin:0}}
+/* Vortexis Dental: prontuário, avaliações, alimentos e editor de plano */
+.dt-alerts-box small{display:block;margin-top:4px}
+.dt-team{list-style:none;margin:0;padding:12px 18px;display:grid;gap:8px}
+.dt-team li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--border);padding-bottom:6px}
+.dt-section{font-size:18px;margin:24px 0 8px;color:var(--blue-dark)}
+.dt-timeline{list-style:none;margin:0;padding:12px 18px}
+.dt-timeline__item{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);border-left:3px solid var(--border);padding-left:12px}
+.dt-timeline__item div{display:grid;gap:2px}.dt-timeline__item small,.dt-timeline__item time{color:var(--muted);font-size:13px}
+.dt-timeline__item--record{border-left-color:var(--blue)}.dt-timeline__item--assessment{border-left-color:var(--green)}.dt-timeline__item--meal_plan{border-left-color:var(--green-dark)}.dt-timeline__item--food_record{border-left-color:var(--mint)}
+.dt-record{border-bottom:1px solid var(--border);padding:10px 18px}.dt-record summary{cursor:pointer;padding:4px 0}
+.dt-record-body dd{white-space:pre-wrap}
+.dt-voided td{text-decoration:line-through;color:var(--muted)}
+.dt-tags{display:flex;flex-wrap:wrap;gap:6px 16px}
+.dt-entry-row{display:grid;grid-template-columns:90px 1.2fr 2fr 1.2fr 1.4fr;gap:10px;align-items:end;padding:6px 0;border-bottom:1px dashed var(--border)}
+.dt-planner__sticky{position:sticky;top:16px;display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white)}
+.dt-planner__sticky h2{margin:0;font-size:18px}
+.dt-meal__head{display:grid;grid-template-columns:2fr 140px auto;gap:12px;align-items:end;margin-bottom:8px}
+.dt-meal__totals{margin:8px 0 0;color:var(--muted)}
+.dt-item__actions{display:flex;gap:6px;align-items:center}
+@media (max-width:1100px){.dt-planner{grid-template-columns:minmax(0,1fr)}.dt-planner__sticky{position:static}}
+@media (max-width:760px){.dt-entry-row,.dt-entry-row--freq,.dt-entry-row--recipe,.dt-entry-row--field,.dt-item,.dt-pick,.dt-meal__head{grid-template-columns:1fr}.dt-timeline__item{grid-template-columns:1fr}.dt-subs{margin-left:8px}}
+
+/* Odontograma */
+.dt-chart-wrap{overflow-x:auto;padding:8px 0}
+.dt-chart{width:100%;min-width:620px;height:auto;display:block;font-family:inherit}
+.dt-tooth{cursor:default}
+.dt-tooth[role=button]{cursor:pointer}
+.dt-tooth[role=button]:hover polygon,.dt-tooth[role=button]:focus polygon{stroke:#0F766E;stroke-width:2}
+.dt-tooth[role=button]:focus{outline:none}
+.dt-tooth[role=button]:focus-visible .dt-tooth__num{fill:#0F766E;font-weight:700}
+.dt-tooth__num{font-size:10px;fill:var(--muted,#475569)}
+.dt-tooth__code{font-size:7.5px;font-weight:700}
+.dt-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted,#475569);margin:8px 0}
+.dt-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.dt-legend__dash{border:2px dashed #D97706;background:transparent!important}
+.dt-kind{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:.7rem;font-weight:700}
+.dt-kind--existing{background:#2563EB}.dt-kind--planned{background:#D97706}.dt-kind--done{background:#15803D}
+.dt-entry-panel{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin:10px 0;background:var(--surface,#F8FAFC)}
+.dt-addenda{padding-left:18px}.dt-addenda li{margin:6px 0}.dt-addenda small{display:block;color:var(--muted)}
+/* Periograma */
+.dt-perio table{font-size:.8rem}
+.dt-perio th,.dt-perio td{padding:4px 6px;white-space:nowrap}
+.dt-perio__n{width:2.1em;padding:2px;text-align:center;margin-right:2px;border:1px solid var(--border);border-radius:4px}
+.dt-perio input[type=checkbox]{margin:0 2px}
+/* Plano de tratamento */
+.dt-plan-row{border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin:10px 0}
+.dt-plan-row .dt-tags{margin:6px 0}
+@media (max-width:760px){.dt-chart{min-width:560px}.dt-plan-row .form-grid{grid-template-columns:1fr 1fr}}

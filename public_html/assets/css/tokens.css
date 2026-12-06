@@ -1,0 +1,12 @@
+/* Paleta Clinic original: Vortexisclinic paleta de cores.png. */
+@font-face{font-family:Inter;src:url('../fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --blue:#2463A8;--blue-dark:#173B63;--green:#28A67A;--mint:#A8E0CF;
+  --background:#F6FAF9;--white:#FFFFFF;--ink:#1C2B33;--border:#DFEAE7;
+  /* Neutros e estados já presentes no site anterior. */
+  --muted:#5B6B77;--blue-soft:#E8F0F9;--green-soft:#E6F6F0;--green-dark:#1E8462;
+  --font:Inter,'Segoe UI',Arial,sans-serif;
+  --container:1200px;--gutter:clamp(1.25rem,4vw,4rem);
+  --section:clamp(4.5rem,8vw,7rem);--radius:12px;
+  --ease:cubic-bezier(.2,.7,.2,1);--transition:200ms var(--ease);
+}

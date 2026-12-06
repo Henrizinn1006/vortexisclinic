@@ -1,0 +1,9 @@
+.dt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.dt-grid article{padding:28px;border:1px solid var(--border);border-radius:12px;background:var(--white)}
+.dt-grid h3{color:var(--blue-dark);font-size:1.1rem;margin-bottom:10px}
+.dt-grid p{color:var(--muted);line-height:1.7}
+.dt-price{font-size:1.6rem;font-weight:650;color:var(--green-dark)!important;margin-bottom:8px}
+.dt-plans .hero__actions{margin-top:32px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dt-install .muted{margin-top:20px;color:var(--muted)}
+.dt-plans,.dt-install{background:var(--background)}
+@media(max-width:900px){.dt-grid{grid-template-columns:1fr}}

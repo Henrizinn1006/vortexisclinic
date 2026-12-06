@@ -1,0 +1,20 @@
+/* Portal do paciente (Vortexis Dental): página simples, sem cache de dados no navegador. */
+body{background:var(--background,#f5f8f7);min-height:100vh}
+.np-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,40px);background:#fff;border-bottom:1px solid var(--border)}
+.np-header span{color:var(--muted);font-size:14px}
+.np-main{max-width:880px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 64px;display:grid;gap:20px}
+.np-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px}
+.np-card h2{margin:0 0 12px;font-size:20px}.np-card h3{margin:18px 0 6px;font-size:16px;color:var(--blue-dark)}
+.np-auth{max-width:440px;margin:24px auto;width:100%}
+.np-auth form{display:grid;gap:14px}
+.np-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.np-tabs button[aria-pressed=true]{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark)}
+.np-item{padding:8px 0;border-bottom:1px dashed var(--border)}.np-item small{display:block;color:var(--muted)}
+.np-self{font-size:12px;color:var(--muted)}
+.np-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.np-list li{padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.np-list li .btn{margin-left:6px}
+.np-entry-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.np-entry-forms form{display:grid;gap:10px;align-content:start}
+.np-adherence{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin:12px 0;padding:10px;border:1px dashed var(--border);border-radius:10px}
+.np-item h3{margin-top:0}

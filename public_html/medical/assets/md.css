@@ -1,0 +1,128 @@
+/* Vortexis Medical (base herdada): complementos sobre o estilo compartilhado do Therapy (mesma paleta, tipografia e componentes). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.oc-workspaces{max-width:640px;margin:0 auto;gap:18px;text-align:left}
+.oc-workspaces h1{margin:8px 0 0}
+.oc-workspace-list{display:grid;gap:12px;width:100%}
+.oc-workspace{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:18px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+button.oc-workspace:hover,button.oc-workspace:focus-visible{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.oc-workspace small{color:var(--muted)}
+.oc-workspace .actions{margin-top:8px}
+.oc-alerts{list-style:none;margin:0;padding:0 20px 20px;display:grid;gap:10px}
+.oc-alert{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:10px;border:1px solid var(--border);border-left:4px solid var(--blue);background:var(--white)}
+.oc-alert p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.oc-alert--high{border-left-color:#C0392B}
+.oc-alert--medium{border-left-color:#D69E2E}
+.oc-alert--low{border-left-color:var(--green)}
+.oc-list{list-style:none;margin:0;padding:0 12px 12px}
+.oc-list__item{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:12px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.oc-list__item small,.oc-list__item span{color:var(--muted);font-size:14px}
+.oc-list__item:hover,.oc-list__item:focus-visible{background:var(--green-soft)}
+.oc-cal-title{margin-left:8px}
+.calendar-event--in_progress{border-left-color:var(--blue)}
+.calendar-event--no_show{opacity:.7}
+.oc-client-alerts ul{margin:8px 0 0;padding-left:20px}
+.oc-field-row{grid-template-columns:1fr 2fr 1fr 2fr auto}
+fieldset{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:12px 0}
+fieldset legend{padding:0 6px;font-weight:600;color:var(--blue-dark)}
+.oc-perms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;margin-top:8px}
+.oc-picker{display:grid;gap:8px}
+.oc-picker [hidden]{display:none}
+.oc-message,.oc-document{padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--background);white-space:pre-wrap}
+.oc-document{max-height:50vh;overflow:auto}
+.oc-anamnesis-field{padding:6px 0;border-bottom:1px dashed var(--border)}
+.oc-modal-actions{margin:16px 0;flex-wrap:wrap}
+.badge--in_progress{background:var(--blue-soft);color:var(--blue-dark)}
+@media(max-width:760px){
+  .oc-product-row,.oc-field-row,.oc-compare{grid-template-columns:1fr}
+  .oc-alert{flex-direction:column;align-items:flex-start}
+  .oc-photos{grid-template-columns:repeat(2,1fr);padding:12px}
+}
+/* Prontuário, medidas e formulários clínicos */
+.oc-timeline{list-style:none;margin:0;padding:8px 20px 20px;display:grid;gap:0}
+.oc-timeline__item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0 12px 14px;border-left:3px solid var(--border);position:relative}
+.oc-timeline__item::before{content:"";position:absolute;left:-7px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--white);border:2px solid var(--blue)}
+.oc-timeline__item--assessment::before{border-color:var(--green)}
+.oc-timeline__item--session::before{border-color:var(--blue)}
+.oc-timeline__item--plan::before{border-color:#D69E2E}
+.oc-timeline__item time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.oc-timeline__item div{display:grid;gap:2px}
+.oc-timeline__item span,.oc-timeline__item small{color:var(--muted);font-size:14px}
+.oc-measures{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.oc-chart{width:100%;height:auto;max-height:200px;margin:8px 0 12px;background:var(--background);border-radius:10px}
+.oc-chart__axis{stroke:var(--border);stroke-width:1}
+.oc-chart__line{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.oc-chart__dot{fill:var(--white);stroke:var(--blue);stroke-width:2.5}
+.oc-chart__value{font-size:12px;font-weight:600;fill:var(--ink)}
+.oc-chart__date{font-size:11px;fill:var(--muted)}
+.oc-measure-row{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:12px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--border)}
+.oc-measure-row small{display:block;color:var(--muted);font-size:13px}
+.oc-goal{padding:8px 0;border-bottom:1px dashed var(--border)}
+.oc-goal small{display:block;color:var(--muted)}
+.oc-weekdays{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.oc-field-row.oc-goal-row{grid-template-columns:3fr 2fr 1fr 1fr auto}
+.oc-field-row.oc-ex-row{grid-template-columns:2fr 2fr 1fr 1fr 1fr}
+.oc-field-row.oc-prog-row{grid-template-columns:2fr 1fr 1fr 1fr 1fr 2fr}
+@media(max-width:760px){
+  .oc-measure-row,.oc-field-row.oc-goal-row,.oc-field-row.oc-ex-row,.oc-field-row.oc-prog-row{grid-template-columns:1fr}
+  .oc-timeline__item{grid-template-columns:1fr;gap:4px}
+  .oc-measures{grid-template-columns:1fr}
+}
+@media print{.sidebar,.topbar,.actions,.tabs,.filters{display:none!important}.shell{margin:0}}
+/* Vortexis Medical (base herdada): prontuário, avaliações, alimentos e editor de plano */
+.oc-alerts-box small{display:block;margin-top:4px}
+.oc-team{list-style:none;margin:0;padding:12px 18px;display:grid;gap:8px}
+.oc-team li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--border);padding-bottom:6px}
+.oc-section{font-size:18px;margin:24px 0 8px;color:var(--blue-dark)}
+.oc-measures{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.oc-measures--estimate .panel{border-style:dashed}
+.oc-measures--estimate .panel__head h2::after{content:" · estimativa";font-weight:400;color:var(--muted);font-size:14px}
+.oc-timeline{list-style:none;margin:0;padding:12px 18px}
+.oc-timeline__item{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);border-left:3px solid var(--border);padding-left:12px}
+.oc-timeline__item div{display:grid;gap:2px}.oc-timeline__item small,.oc-timeline__item time{color:var(--muted);font-size:13px}
+.oc-timeline__item--record{border-left-color:var(--blue)}.oc-timeline__item--assessment{border-left-color:var(--green)}.oc-timeline__item--meal_plan{border-left-color:var(--green-dark)}.oc-timeline__item--food_record{border-left-color:var(--mint)}
+.oc-record{border-bottom:1px solid var(--border);padding:10px 18px}.oc-record summary{cursor:pointer;padding:4px 0}
+.oc-record-body dd{white-space:pre-wrap}
+.oc-voided td{text-decoration:line-through;color:var(--muted)}
+.oc-tags{display:flex;flex-wrap:wrap;gap:6px 16px}
+.oc-entry-row{display:grid;grid-template-columns:90px 1.2fr 2fr 1.2fr 1.4fr;gap:10px;align-items:end;padding:6px 0;border-bottom:1px dashed var(--border)}
+.oc-planner__sticky{position:sticky;top:16px;display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white)}
+.oc-planner__sticky h2{margin:0;font-size:18px}
+.oc-meal__head{display:grid;grid-template-columns:2fr 140px auto;gap:12px;align-items:end;margin-bottom:8px}
+.oc-meal__totals{margin:8px 0 0;color:var(--muted)}
+.oc-item__actions{display:flex;gap:6px;align-items:center}
+@media (max-width:1100px){.oc-planner{grid-template-columns:minmax(0,1fr)}.oc-planner__sticky{position:static}}
+@media (max-width:760px){.oc-entry-row,.oc-entry-row--freq,.oc-entry-row--recipe,.oc-entry-row--field,.oc-item,.oc-pick,.oc-meal__head{grid-template-columns:1fr}.oc-timeline__item{grid-template-columns:1fr}.oc-subs{margin-left:8px}}
+
+.oc-state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.oc-state-field{display:grid;gap:6px}
+.oc-state-field__head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:.9rem}
+.oc-state-field__head select{width:auto;font-size:.8rem;padding:4px 6px}
+.oc-state-field textarea,.oc-state-field input,.oc-state-field select{width:100%}
+.oc-measure-row,.oc-goal-row{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:end}
+.oc-goal-row{display:block}
+.oc-session-goal{display:grid;grid-template-columns:1fr minmax(160px,220px);gap:8px;align-items:end;padding:6px 0;border-bottom:1px dashed var(--border)}
+.oc-addenda,.oc-history{padding-left:18px}.oc-addenda li,.oc-history li{margin:6px 0}
+.oc-chart{width:100%;height:auto;max-width:640px}
+.oc-chart__axis{stroke:#94A3B8}.oc-chart__line{fill:none;stroke:#173B63;stroke-width:2.5}.oc-chart__dot{fill:#173B63}
+.oc-chart__base{stroke:#94A3B8;stroke-dasharray:4 4}.oc-chart__target{stroke:#1F8A5B;stroke-dasharray:6 3}
+.oc-chart__ref,.oc-chart__date{font-size:10px;fill:#475569}
+@media (max-width:760px){.oc-session-goal{grid-template-columns:1fr}.oc-state-grid{grid-template-columns:1fr}}/* Herdado: gráfico ordinal de níveis de apoio (categorias, sem linha contínua) */
+.oc-chart--ordinal{max-height:none}
+.oc-chart__grid{stroke:#E2E8F0;stroke-width:1}
+.oc-chart__cat{font-size:11px;fill:#334155}
+.oc-chart__band-base{fill:#94A3B8;opacity:.14}
+.oc-chart__band-target{fill:#1F8A5B;opacity:.14}
+.oc-chart__mark{fill:#173B63}
+.oc-session-goal{border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;margin:8px 0}
+.oc-session-goal small{color:var(--muted)}
+.page-head .actions .btn{white-space:nowrap}
+.oc-chart--ordinal .oc-chart__cat{font-size:15px}
+.oc-chart--ordinal .oc-chart__date,.oc-chart--ordinal .oc-chart__ref{font-size:13px}
+.oc-measures{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+/* Vortexis Medical */
+.md-allergy{margin:0 0 12px}
+.md-soap{border:1px solid var(--line,#dfe5ec);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.md-soap legend{font-weight:700;padding:0 6px}
+.md-secret{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all;user-select:all;background:var(--surface-2,#f3f6f9);padding:2px 6px;border-radius:6px}
+pre.md-secret{display:block;padding:10px;white-space:pre-wrap}
+.md-hyp,.md-item{align-items:end}

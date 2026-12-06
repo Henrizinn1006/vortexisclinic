@@ -1,0 +1,83 @@
+/* Vortexis Physio: complementos sobre o estilo compartilhado do Therapy (mesma paleta, tipografia e componentes). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.ph-workspaces{max-width:640px;margin:0 auto;gap:18px;text-align:left}
+.ph-workspaces h1{margin:8px 0 0}
+.ph-workspace-list{display:grid;gap:12px;width:100%}
+.ph-workspace{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:18px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+button.ph-workspace:hover,button.ph-workspace:focus-visible{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.ph-workspace small{color:var(--muted)}
+.ph-workspace .actions{margin-top:8px}
+.ph-alerts{list-style:none;margin:0;padding:0 20px 20px;display:grid;gap:10px}
+.ph-alert{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:10px;border:1px solid var(--border);border-left:4px solid var(--blue);background:var(--white)}
+.ph-alert p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.ph-alert--high{border-left-color:#C0392B}
+.ph-alert--medium{border-left-color:#D69E2E}
+.ph-alert--low{border-left-color:var(--green)}
+.ph-list{list-style:none;margin:0;padding:0 12px 12px}
+.ph-list__item{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:12px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.ph-list__item small,.ph-list__item span{color:var(--muted);font-size:14px}
+.ph-list__item:hover,.ph-list__item:focus-visible{background:var(--green-soft)}
+.ph-cal-title{margin-left:8px}
+.calendar-event--in_progress{border-left-color:var(--blue)}
+.calendar-event--no_show{opacity:.7}
+.ph-client-alerts ul{margin:8px 0 0;padding-left:20px}
+.ph-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;padding:20px}
+.ph-photo{margin:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--white)}
+.ph-photo button{display:block;width:100%;padding:0;border:0;background:var(--background);cursor:zoom-in}
+.ph-photo img{display:block;width:100%;height:180px;object-fit:cover}
+.ph-photo figcaption{display:grid;gap:4px;padding:10px 12px;font-size:14px}
+.ph-photo figcaption small{color:var(--muted)}
+.ph-photo-full{display:block;max-width:100%;max-height:75vh;margin:0 auto;border-radius:8px}
+.ph-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ph-compare figure{margin:0}
+.ph-compare img{width:100%;max-height:70vh;object-fit:contain;background:var(--background);border-radius:8px}
+.ph-compare figcaption{text-align:center;margin-top:6px;color:var(--muted)}
+.ph-product-row,.ph-field-row{display:grid;grid-template-columns:2fr 2fr 1fr;gap:12px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--border)}
+.ph-field-row{grid-template-columns:1fr 2fr 1fr 2fr auto}
+fieldset{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:12px 0}
+fieldset legend{padding:0 6px;font-weight:600;color:var(--blue-dark)}
+.ph-perms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;margin-top:8px}
+.ph-picker{display:grid;gap:8px}
+.ph-picker [hidden]{display:none}
+.ph-message,.ph-document{padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--background);white-space:pre-wrap}
+.ph-document{max-height:50vh;overflow:auto}
+.ph-flagged{background:#FDF2E9;border-radius:8px;padding:4px 8px}
+.ph-anamnesis-field{padding:6px 0;border-bottom:1px dashed var(--border)}
+.ph-modal-actions{margin:16px 0;flex-wrap:wrap}
+.badge--in_progress{background:var(--blue-soft);color:var(--blue-dark)}
+@media(max-width:760px){
+  .ph-product-row,.ph-field-row,.ph-compare{grid-template-columns:1fr}
+  .ph-alert{flex-direction:column;align-items:flex-start}
+  .ph-photos{grid-template-columns:repeat(2,1fr);padding:12px}
+}
+/* Prontuário, medidas e formulários clínicos */
+.ph-timeline{list-style:none;margin:0;padding:8px 20px 20px;display:grid;gap:0}
+.ph-timeline__item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0 12px 14px;border-left:3px solid var(--border);position:relative}
+.ph-timeline__item::before{content:"";position:absolute;left:-7px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--white);border:2px solid var(--blue)}
+.ph-timeline__item--assessment::before{border-color:var(--green)}
+.ph-timeline__item--session::before{border-color:var(--blue)}
+.ph-timeline__item--plan::before{border-color:#D69E2E}
+.ph-timeline__item time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.ph-timeline__item div{display:grid;gap:2px}
+.ph-timeline__item span,.ph-timeline__item small{color:var(--muted);font-size:14px}
+.ph-measures{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.ph-chart{width:100%;height:auto;max-height:200px;margin:8px 0 12px;background:var(--background);border-radius:10px}
+.ph-chart__axis{stroke:var(--border);stroke-width:1}
+.ph-chart__line{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.ph-chart__dot{fill:var(--white);stroke:var(--blue);stroke-width:2.5}
+.ph-chart__value{font-size:12px;font-weight:600;fill:var(--ink)}
+.ph-chart__date{font-size:11px;fill:var(--muted)}
+.ph-measure-row{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:12px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--border)}
+.ph-measure-row small{display:block;color:var(--muted);font-size:13px}
+.ph-goal{padding:8px 0;border-bottom:1px dashed var(--border)}
+.ph-goal small{display:block;color:var(--muted)}
+.ph-weekdays{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.ph-field-row.ph-goal-row{grid-template-columns:3fr 2fr 1fr 1fr auto}
+.ph-field-row.ph-ex-row{grid-template-columns:2fr 2fr 1fr 1fr 1fr}
+.ph-field-row.ph-prog-row{grid-template-columns:2fr 1fr 1fr 1fr 1fr 2fr}
+@media(max-width:760px){
+  .ph-measure-row,.ph-field-row.ph-goal-row,.ph-field-row.ph-ex-row,.ph-field-row.ph-prog-row{grid-template-columns:1fr}
+  .ph-timeline__item{grid-template-columns:1fr;gap:4px}
+  .ph-measures{grid-template-columns:1fr}
+}
+@media print{.sidebar,.topbar,.actions,.tabs,.filters{display:none!important}.shell{margin:0}}

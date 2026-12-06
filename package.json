@@ -1,0 +1,12 @@
+{
+  "name": "vortexisclinic-institucional-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional estático com contato PHP para hospedagem compartilhada.",
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test tests/contact.test.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

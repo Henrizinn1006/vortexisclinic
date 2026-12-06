@@ -1,0 +1,109 @@
+/* Vortexis Speech: complementos sobre o estilo compartilhado do Therapy (mesma paleta, tipografia e componentes). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.sp-workspaces{max-width:640px;margin:0 auto;gap:18px;text-align:left}
+.sp-workspaces h1{margin:8px 0 0}
+.sp-workspace-list{display:grid;gap:12px;width:100%}
+.sp-workspace{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:18px 20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+button.sp-workspace:hover,button.sp-workspace:focus-visible{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.sp-workspace small{color:var(--muted)}
+.sp-workspace .actions{margin-top:8px}
+.sp-alerts{list-style:none;margin:0;padding:0 20px 20px;display:grid;gap:10px}
+.sp-alert{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:10px;border:1px solid var(--border);border-left:4px solid var(--blue);background:var(--white)}
+.sp-alert p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.sp-alert--high{border-left-color:#C0392B}
+.sp-alert--medium{border-left-color:#D69E2E}
+.sp-alert--low{border-left-color:var(--green)}
+.sp-list{list-style:none;margin:0;padding:0 12px 12px}
+.sp-list__item{display:grid;gap:2px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:12px 8px;font:inherit;color:var(--ink);cursor:pointer}
+.sp-list__item small,.sp-list__item span{color:var(--muted);font-size:14px}
+.sp-list__item:hover,.sp-list__item:focus-visible{background:var(--green-soft)}
+.sp-cal-title{margin-left:8px}
+.calendar-event--in_progress{border-left-color:var(--blue)}
+.calendar-event--no_show{opacity:.7}
+.sp-client-alerts ul{margin:8px 0 0;padding-left:20px}
+.sp-field-row{grid-template-columns:1fr 2fr 1fr 2fr auto}
+fieldset{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:12px 0}
+fieldset legend{padding:0 6px;font-weight:600;color:var(--blue-dark)}
+.sp-perms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;margin-top:8px}
+.sp-picker{display:grid;gap:8px}
+.sp-picker [hidden]{display:none}
+.sp-message,.sp-document{padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--background);white-space:pre-wrap}
+.sp-document{max-height:50vh;overflow:auto}
+.sp-anamnesis-field{padding:6px 0;border-bottom:1px dashed var(--border)}
+.sp-modal-actions{margin:16px 0;flex-wrap:wrap}
+.badge--in_progress{background:var(--blue-soft);color:var(--blue-dark)}
+@media(max-width:760px){
+  .sp-product-row,.sp-field-row,.sp-compare{grid-template-columns:1fr}
+  .sp-alert{flex-direction:column;align-items:flex-start}
+  .sp-photos{grid-template-columns:repeat(2,1fr);padding:12px}
+}
+/* Prontuário, medidas e formulários clínicos */
+.sp-timeline{list-style:none;margin:0;padding:8px 20px 20px;display:grid;gap:0}
+.sp-timeline__item{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;padding:12px 0 12px 14px;border-left:3px solid var(--border);position:relative}
+.sp-timeline__item::before{content:"";position:absolute;left:-7px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--white);border:2px solid var(--blue)}
+.sp-timeline__item--assessment::before{border-color:var(--green)}
+.sp-timeline__item--session::before{border-color:var(--blue)}
+.sp-timeline__item--plan::before{border-color:#D69E2E}
+.sp-timeline__item time{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.sp-timeline__item div{display:grid;gap:2px}
+.sp-timeline__item span,.sp-timeline__item small{color:var(--muted);font-size:14px}
+.sp-measures{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.sp-chart{width:100%;height:auto;max-height:200px;margin:8px 0 12px;background:var(--background);border-radius:10px}
+.sp-chart__axis{stroke:var(--border);stroke-width:1}
+.sp-chart__line{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.sp-chart__dot{fill:var(--white);stroke:var(--blue);stroke-width:2.5}
+.sp-chart__value{font-size:12px;font-weight:600;fill:var(--ink)}
+.sp-chart__date{font-size:11px;fill:var(--muted)}
+.sp-measure-row{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:12px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--border)}
+.sp-measure-row small{display:block;color:var(--muted);font-size:13px}
+.sp-goal{padding:8px 0;border-bottom:1px dashed var(--border)}
+.sp-goal small{display:block;color:var(--muted)}
+.sp-weekdays{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.sp-field-row.sp-goal-row{grid-template-columns:3fr 2fr 1fr 1fr auto}
+.sp-field-row.sp-ex-row{grid-template-columns:2fr 2fr 1fr 1fr 1fr}
+.sp-field-row.sp-prog-row{grid-template-columns:2fr 1fr 1fr 1fr 1fr 2fr}
+@media(max-width:760px){
+  .sp-measure-row,.sp-field-row.sp-goal-row,.sp-field-row.sp-ex-row,.sp-field-row.sp-prog-row{grid-template-columns:1fr}
+  .sp-timeline__item{grid-template-columns:1fr;gap:4px}
+  .sp-measures{grid-template-columns:1fr}
+}
+@media print{.sidebar,.topbar,.actions,.tabs,.filters{display:none!important}.shell{margin:0}}
+/* Vortexis Speech: prontuário, avaliações, alimentos e editor de plano */
+.sp-alerts-box small{display:block;margin-top:4px}
+.sp-team{list-style:none;margin:0;padding:12px 18px;display:grid;gap:8px}
+.sp-team li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px dashed var(--border);padding-bottom:6px}
+.sp-section{font-size:18px;margin:24px 0 8px;color:var(--blue-dark)}
+.sp-measures{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.sp-measures--estimate .panel{border-style:dashed}
+.sp-measures--estimate .panel__head h2::after{content:" · estimativa";font-weight:400;color:var(--muted);font-size:14px}
+.sp-timeline{list-style:none;margin:0;padding:12px 18px}
+.sp-timeline__item{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);border-left:3px solid var(--border);padding-left:12px}
+.sp-timeline__item div{display:grid;gap:2px}.sp-timeline__item small,.sp-timeline__item time{color:var(--muted);font-size:13px}
+.sp-timeline__item--record{border-left-color:var(--blue)}.sp-timeline__item--assessment{border-left-color:var(--green)}.sp-timeline__item--meal_plan{border-left-color:var(--green-dark)}.sp-timeline__item--food_record{border-left-color:var(--mint)}
+.sp-record{border-bottom:1px solid var(--border);padding:10px 18px}.sp-record summary{cursor:pointer;padding:4px 0}
+.sp-record-body dd{white-space:pre-wrap}
+.sp-voided td{text-decoration:line-through;color:var(--muted)}
+.sp-tags{display:flex;flex-wrap:wrap;gap:6px 16px}
+.sp-entry-row{display:grid;grid-template-columns:90px 1.2fr 2fr 1.2fr 1.4fr;gap:10px;align-items:end;padding:6px 0;border-bottom:1px dashed var(--border)}
+.sp-planner__sticky{position:sticky;top:16px;display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--white)}
+.sp-planner__sticky h2{margin:0;font-size:18px}
+.sp-meal__head{display:grid;grid-template-columns:2fr 140px auto;gap:12px;align-items:end;margin-bottom:8px}
+.sp-meal__totals{margin:8px 0 0;color:var(--muted)}
+.sp-item__actions{display:flex;gap:6px;align-items:center}
+@media (max-width:1100px){.sp-planner{grid-template-columns:minmax(0,1fr)}.sp-planner__sticky{position:static}}
+@media (max-width:760px){.sp-entry-row,.sp-entry-row--freq,.sp-entry-row--recipe,.sp-entry-row--field,.sp-item,.sp-pick,.sp-meal__head{grid-template-columns:1fr}.sp-timeline__item{grid-template-columns:1fr}.sp-subs{margin-left:8px}}
+
+.sp-state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.sp-state-field{display:grid;gap:6px}
+.sp-state-field__head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:.9rem}
+.sp-state-field__head select{width:auto;font-size:.8rem;padding:4px 6px}
+.sp-state-field textarea,.sp-state-field input,.sp-state-field select{width:100%}
+.sp-measure-row,.sp-goal-row{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:end}
+.sp-goal-row{display:block}
+.sp-session-goal{display:grid;grid-template-columns:1fr minmax(160px,220px);gap:8px;align-items:end;padding:6px 0;border-bottom:1px dashed var(--border)}
+.sp-addenda,.sp-history{padding-left:18px}.sp-addenda li,.sp-history li{margin:6px 0}
+.sp-chart{width:100%;height:auto;max-width:640px}
+.sp-chart__axis{stroke:#94A3B8}.sp-chart__line{fill:none;stroke:#173B63;stroke-width:2.5}.sp-chart__dot{fill:#173B63}
+.sp-chart__base{stroke:#94A3B8;stroke-dasharray:4 4}.sp-chart__target{stroke:#1F8A5B;stroke-dasharray:6 3}
+.sp-chart__ref,.sp-chart__date{font-size:10px;fill:#475569}
+@media (max-width:760px){.sp-session-goal{grid-template-columns:1fr}.sp-state-grid{grid-template-columns:1fr}}
